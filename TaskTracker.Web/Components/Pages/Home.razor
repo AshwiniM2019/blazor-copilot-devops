@@ -4,40 +4,55 @@
 @using TaskTracker.Web.Models
 @inject TaskService TaskService
 
-<h3>Team Task Tracker</h3>
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 gap-2">
+    <h3 class="mb-0">Team Task Tracker</h3>
+    <span class="badge text-bg-secondary rounded-pill fs-6">@TaskService.GetAll().Count task(s)</span>
+</div>
 
-<div class="mb-3">
-    <div class="row g-2">
-        <div class="col-auto">
-            <input @bind="_newTitle" placeholder="New task title..." class="form-control" />
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-3">Add a new task</h5>
+        <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-6">
+                <input @bind="_newTitle" placeholder="New task title..." class="form-control" />
+            </div>
+            <div class="col-8 col-md-3">
+                <select @bind="_selectedPriority" class="form-select" aria-label="Task priority">
+                    <option value="@TaskPriority.Low">Low</option>
+                    <option value="@TaskPriority.Medium">Medium</option>
+                    <option value="@TaskPriority.High">High</option>
+                </select>
+            </div>
+            <div class="col-4 col-md-3 d-grid">
+                <button class="btn btn-primary" @onclick="AddTask">Add</button>
+            </div>
         </div>
-        <div class="col-auto">
-            <select @bind="_selectedPriority" class="form-select" aria-label="Task priority">
-                <option value="@TaskPriority.Low">Low</option>
-                <option value="@TaskPriority.Medium">Medium</option>
-                <option value="@TaskPriority.High">High</option>
-            </select>
-        </div>
-        <div class="col-auto">
-            <button class="btn btn-primary" @onclick="AddTask">Add</button>
-        </div>
+
+        @if (!string.IsNullOrEmpty(_error))
+        {
+            <p class="text-danger mt-3 mb-0">@_error</p>
+        }
     </div>
 </div>
 
-@if (!string.IsNullOrEmpty(_error))
+@if (!TaskService.GetAll().Any())
 {
-    <p class="text-danger">@_error</p>
+    <div class="alert alert-info mb-0" role="alert">
+        No tasks yet. Add your first task above to get started.
+    </div>
 }
-
-<ul class="list-group">
-    @foreach (var task in TaskService.GetAll())
-    {
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-            <span>@task.Title</span>
-            <span class="badge @GetPriorityCssClass(task.Priority)">@task.Priority</span>
-        </li>
-    }
-</ul>
+else
+{
+    <ul class="list-group shadow-sm">
+        @foreach (var task in TaskService.GetAll())
+        {
+            <li class="list-group-item d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                <span class="text-break">@task.Title</span>
+                <span class="badge @GetPriorityCssClass(task.Priority) align-self-start align-self-sm-center">@task.Priority</span>
+            </li>
+        }
+    </ul>
+}
 
 @code {
     private string _newTitle = string.Empty;

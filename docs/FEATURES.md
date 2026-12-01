@@ -1,5 +1,42 @@
 # TaskTracker Features
 
+## UI Styling & Responsive Layout
+
+### Overview
+The app's look and feel is built entirely with Bootstrap 5.3 components and utility classes instead of custom/inline styles, and is responsive across mobile, tablet, and desktop breakpoints.
+
+### Components & Assets
+
+#### `wwwroot/css/site.css`
+**Location:** `TaskTracker.Web/wwwroot/css/site.css`
+
+A small stylesheet layered on top of Bootstrap for the few touches utility classes can't express (navbar brand letter-spacing, list item hover transition, card corner radius). All layout, spacing, color, and responsiveness is done via Bootstrap classes in markup, not custom CSS. Linked from `Components/App.razor` alongside the Bootstrap CSS CDN link; the Bootstrap JS bundle (`bootstrap.bundle.min.js`) is also included there to power the collapsible navbar.
+
+#### `MainLayout.razor`
+**Location:** `TaskTracker.Web/Components/Layout/MainLayout.razor`
+
+**New Features:**
+- Responsive Bootstrap navbar (`navbar navbar-expand-sm`) with a collapsible menu (`navbar-toggler`) for small screens
+- Page content wrapped in a Bootstrap `container` for consistent responsive margins/gutters
+- Sticky footer achieved with `d-flex flex-column min-vh-100` / `flex-grow-1` utility classes
+
+#### `Home.razor`
+**Location:** `TaskTracker.Web/Components/Pages/Home.razor`
+
+**New Features:**
+- Add-task form moved into a Bootstrap `card` with a responsive grid (`row g-2`, `col-12 col-md-6`, etc.) so fields stack on narrow screens and align horizontally on wider ones
+- Task count badge (`badge text-bg-secondary rounded-pill`) next to the page title
+- Empty-state `alert alert-info` shown when there are no tasks
+- Task list items use `d-flex flex-column flex-sm-row` so title/badge stack on mobile and sit side-by-side on larger screens
+
+#### `NotFound.razor`
+**Location:** `TaskTracker.Web/Components/Pages/NotFound.razor`
+
+Styled with Bootstrap utility classes (`text-center`, `text-muted`, `btn btn-primary`) and a link back to the home page, consistent with the rest of the app.
+
+### Testing Considerations
+- Existing bUnit tests in `HomeRazorTests` continue to pass unchanged, since the form input, select, first button, error text, and priority badges keep their original selectors/classes.
+
 ## Task Priority Levels
 
 ### Overview
