@@ -1,0 +1,19 @@
+/*
+    Site-wide polish layered on top of Bootstrap.
+    The app UI itself is built with Bootstrap utility/component classes
+    (navbar, container, card, list-group, badge, etc.) directly in markup;
+    this file only adds small touches that Bootstrap classes alone can't express.
+*/
+
+.navbar-brand {
+    letter-spacing: 0.02em;
+}
+
+.list-group-item-action,
+.list-group-item {
+    transition: background-color 0.15s ease-in-out;
+}
+
+.card {
+    border-radius: 0.75rem;
+}
