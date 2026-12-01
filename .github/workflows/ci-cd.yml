@@ -34,7 +34,7 @@ jobs:
             --logger "trx;LogFileName=test-results.trx"
 
       - name: Publish Test Report to PR
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@v3
         if: always()
         with:
           name: Blazor xUnit & bUnit Results
